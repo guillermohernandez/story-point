@@ -1,13 +1,30 @@
-<!doctype html>
+---
+import "bootstrap/dist/css/bootstrap.css";
+import Infobox from "../components/Infobox.astro";
+import Whiteboard from "../components/Whiteboard.astro";
+import Estimation from "../components/Estimation.astro";
+//import Estimation from "../components/PointSelector.jsx";
+---
+
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
     <meta name="generator" content={Astro.generator} />
-    <title>HHS Story Point</title>
+    <title>Story Point</title>
   </head>
   <body>
-    <slot />
+    <div class="container text-center">
+      <div class="row">
+        <slot />
+        <div class="col-3"><Infobox /></div>
+        <div class="col-6"><Whiteboard /></div>
+        <div class="col-3"><Estimation /></div>
+      </div>
+    </div>
   </body>
 </html>
